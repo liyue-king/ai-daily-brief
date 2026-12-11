@@ -67,6 +67,8 @@ const EXTRACT_FN = () => {
       let authorAvatar = null;
       const avEl = article.querySelector('div[data-testid="Tweet-User-Avatar"] img') || article.querySelector('img[src*="profile_images"]');
       if (avEl && avEl.src) authorAvatar = avEl.src;
+      let authorVerified = false;
+      if (article.querySelector('[data-testid="User-Name"] svg[data-testid="icon-verified"], [data-testid="User-Name"] svg[aria-label*="Verified"], [data-testid="User-Name"] svg[aria-label*="认证"]')) authorVerified = true;
 
       const timeEl = article.querySelector('time');
       const linkEl = timeEl ? timeEl.closest('a') : null;
@@ -257,7 +259,7 @@ const EXTRACT_FN = () => {
 
       const mediaUrl = mediaUrls.length > 0 ? mediaUrls[0] : (videoPoster || null);
       out.push({
-        id: tweetId, authorName, authorHandle, authorAvatar, timestamp, text, url: tweetUrl,
+        id: tweetId, authorName, authorHandle, authorAvatar, authorVerified, timestamp, text, url: tweetUrl,
         mediaUrl, mediaUrls, videoPoster, linkCard, quotedTweet, isArticle,
         scrapedAt: new Date().toISOString()
       });

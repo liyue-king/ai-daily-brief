@@ -91,6 +91,7 @@ export function normalizeTweets(list, source) {
       authorName: raw.authorName || "Unknown",
       authorHandle: raw.authorHandle || "",
       authorAvatar: raw.authorAvatar || null,
+      authorVerified: !!raw.authorVerified,
       text: (raw.text || "").trim(),
       timestamp: raw.timestamp || null,
       url: raw.url || `https://x.com/i/status/${id}`,

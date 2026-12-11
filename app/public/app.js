@@ -7,6 +7,7 @@ const CAT_STYLE = {
   政策监管: "cat-policy", 观点评论: "cat-opinion", 教程实践: "cat-guide", 职业职场: "cat-career",
 };
 const VIEW_TITLE = { overview: "今日概览", all: "全部推文", ai: "AI 精选", media: "含媒体", article: "长文 / 文章", hot: "热点相关" };
+const CRED_STYLE = { 官方: "cred-official", 较高: "cred-high", 中等: "cred-mid", 存疑: "cred-doubt", 低: "cred-low", 未知: "cred-mid" };
 
 const state = { view: "overview", q: "", category: "", date: "", sort: "newest", page: 1, pageSize: 48, ids: [], latestDay: null, digestCache: {} };
 let boot = null;
@@ -30,7 +31,25 @@ function avatarHTML(t) {
   const handle = (t.authorHandle || "").replace(/^@/, "");
   const src = t.authorAvatar || (handle ? "https://unavatar.io/twitter/" + encodeURIComponent(handle) : "");
   const init = esc(initial(t.authorName, t.authorHandle));
-  return `<div class="avatar" style="background:${color}"><span class="av-init">${init}</span>${src ? `<img src="${esc(src)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div>`;
+  const v = t.authorVerified ? `<span class="av-verify" title="官方认证账号">✓</span>` : "";
+  return `<div class="avatar" style="background:${color}"><span class="av-init">${init}</span>${src ? `<img src="${esc(src)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}${v}</div>`;
+}
+function credBadge(e) {
+  if (!e || !e.credibility) return "";
+  const cls = CRED_STYLE[e.credibility] || "cred-mid";
+  const tip = (e.credibilityReasons || []).join("；") || ("可信度：" + e.credibility);
+  const rumor = e.isRumor ? `<span class="flag-rumor" title="含传闻/未证实口吻">传闻</span>` : "";
+  return `<span class="cred-badge ${cls}" title="${esc(tip)}">信源·${esc(e.credibility)}</span>${rumor}`;
+}
+function credSection(e) {
+  if (!e || !e.credibility) return "";
+  const cls = CRED_STYLE[e.credibility] || "cred-mid";
+  const reasons = (e.credibilityReasons || []).map((r) => `<li>${esc(r)}</li>`).join("");
+  return `<div class="m-section-title">信源可信度（AI 评估）</div>
+    <div class="cred-section"><span class="cred-badge ${cls}">${esc(e.credibility)}</span>
+    ${e.isRumor ? '<span class="flag-rumor">传闻/未证实</span>' : ""}${e.hasSource ? '<span class="flag-src">含具体来源</span>' : ""}
+    ${reasons ? `<ul class="cred-reasons">${reasons}</ul>` : ""}
+    <div class="cred-note">AI 可信度评估仅供参考，非事实核查；请点击「原文」自行核实。</div></div>`;
 }
 function timeAgo(iso) {
   if (!iso) return "";
@@ -188,6 +207,7 @@ function cardHTML(t) {
     ${linkCardHTML(t.linkCard)}
     <div class="card-foot">
       <span class="meta">${fmtShort(t.timestamp)}</span>
+      ${credBadge(t.enrich)}
       <div class="card-cats">${cats}</div>
       <div class="card-actions">
         ${hasTr ? `<button class="mini-btn" data-act="tr">译</button>` : ""}
@@ -243,6 +263,7 @@ async function openDetail(id) {
     ${cats ? `<div class="card-cats">${cats}</div>` : ""}
     <div class="m-text">${esc(t.text || "（无正文）")}</div>
     ${e.summary ? `<div class="m-section-title">AI 总结</div><div class="ai-sum"><span class="ai-badge">AI</span><div>${esc(e.summary)}</div></div>` : ""}
+    ${credSection(e)}
     ${e.translation ? `<div class="m-section-title">中文翻译</div><div class="tr-box">${esc(e.translation)}</div>` : ""}
     ${e.keywords && e.keywords.length ? `<div class="m-section-title">关键词</div><div class="card-cats">${e.keywords.map((k) => `<span class="mini-chip">${esc(k)}</span>`).join(" ")}</div>` : ""}
     ${media.length ? `<div class="m-section-title">媒体</div><div class="m-media">${media.join("")}</div>` : ""}

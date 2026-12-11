@@ -8,7 +8,7 @@ const limitArg = args.indexOf("--limit");
 const limit = limitArg >= 0 ? Number(args[limitArg + 1]) : Infinity;
 
 const db = readDb();
-let pending = Object.values(db.tweets).filter((t) => !db.enrich[t.id]);
+let pending = Object.values(db.tweets).filter((t) => !db.enrich[t.id] || !db.enrich[t.id].credibility);
 pending.sort((a, b) => (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0));
 if (Number.isFinite(limit)) pending = pending.slice(0, limit);
 
@@ -27,7 +27,7 @@ async function worker() {
       rows = await enrichBatch(b);
     } catch (e) {
       console.error("[batch error]", e.message);
-      rows = b.map((t) => ({ id: t.id, summary: "", translation: "", lang: "other", categories: [], keywords: [], entities: [], error: String(e.message) }));
+      rows = b.map((t) => ({ id: t.id, summary: "", translation: "", lang: "other", categories: [], keywords: [], entities: [], credibility: "未知", credibilityReasons: [], isRumor: false, hasSource: false, error: String(e.message) }));
     }
     for (const r of rows) {
       const { id, ...rest } = r;
@@ -44,5 +44,5 @@ async function worker() {
 }
 
 await Promise.all(Array.from({ length: Math.min(CONCURRENCY, batches.length || 1) }, worker));
-const remaining = Object.values(db.tweets).filter((t) => !db.enrich[t.id]).length;
+const remaining = Object.values(db.tweets).filter((t) => !db.enrich[t.id] || !db.enrich[t.id].credibility).length;
 console.log(JSON.stringify({ ok: true, enrichedNow: done, remaining, total: Object.keys(db.tweets).length, seconds: ((Date.now() - started) / 1000).toFixed(1) }));

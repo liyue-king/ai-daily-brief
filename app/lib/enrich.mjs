@@ -19,8 +19,14 @@ const SYS = `你是资深 AI 科技资讯编辑。对每条推文产出：
 - keywords：2-4 个专有名词/产品名/公司名（保留原文写法）。
 - entities：涉及的公司/产品/人物（最多6个）。
 - lang：原文语言，zh/en/other。
-只输出 JSON 对象：{"items":[{"i":序号,"summary":"","translation":"","categories":[],"keywords":[],"entities":[],"lang":""}]}
+- credibility：信源可信度，从 ["官方","较高","中等","存疑","低"] 选一个。依据：是否官方/一手账号、是否给出具体来源(链接/机构/报告)、是否传闻口吻、是否营销夸大。仅评估可信度，不做绝对真伪断言。
+- credibilityReasons：1-3 条简短理由（每条≤18字），说明判断依据。
+- isRumor：true/false，是否为传闻/未证实/爆料口吻。
+- hasSource：true/false，文中是否含具体出处（链接/机构名/报告名）。
+只输出 JSON 对象：{"items":[{"i":序号,"summary":"","translation":"","categories":[],"keywords":[],"entities":[],"lang":"","credibility":"","credibilityReasons":[],"isRumor":false,"hasSource":false}]}
 必须包含全部输入项，顺序与输入 i 对应，不要遗漏。`;
+
+const CREDS = ["官方", "较高", "中等", "存疑", "低"];
 
 export async function enrichBatch(items) {
   const payload = {
@@ -40,6 +46,8 @@ export async function enrichBatch(items) {
   return items.map((t, i) => {
     const r = byI.get(i) || {};
     const cats = arrStrings(r.categories).filter((c) => CATEGORIES.includes(c));
+    let cred = normStr(r.credibility);
+    if (!CREDS.includes(cred)) cred = "中等";
     return {
       id: t.id,
       summary: normStr(r.summary),
@@ -48,6 +56,10 @@ export async function enrichBatch(items) {
       categories: cats.length ? cats : ["观点评论"],
       keywords: arrStrings(r.keywords).slice(0, 5),
       entities: arrStrings(r.entities).slice(0, 6),
+      credibility: cred,
+      credibilityReasons: arrStrings(r.credibilityReasons).slice(0, 3),
+      isRumor: !!r.isRumor,
+      hasSource: !!r.hasSource,
     };
   });
 }
@@ -77,6 +89,10 @@ export async function enrichMany(items, opts = {}) {
           categories: [],
           keywords: [],
           entities: [],
+          credibility: "未知",
+          credibilityReasons: [],
+          isRumor: false,
+          hasSource: false,
           error: String((e && e.message) || e),
         }));
       }

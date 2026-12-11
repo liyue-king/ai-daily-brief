@@ -52,6 +52,7 @@ function normTweet(t, source) {
     authorName: t.authorName || "Unknown",
     authorHandle: t.authorHandle || "",
     authorAvatar: t.authorAvatar || null,
+    authorVerified: !!t.authorVerified,
     text: (t.text || "").trim(),
     timestamp: t.timestamp || null,
     url: t.url || `https://x.com/i/status/${id}`,

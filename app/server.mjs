@@ -239,7 +239,7 @@ async function handleApi(req, res, url) {
   if (p === "/api/export" && req.method === "GET") {
     const db = readDb();
     const tweets = Object.values(db.tweets).map((t) => ({
-      authorHandle: t.authorHandle, authorName: t.authorName, authorAvatar: t.authorAvatar || null, id: t.id, isArticle: t.isArticle,
+      authorHandle: t.authorHandle, authorName: t.authorName, authorAvatar: t.authorAvatar || null, authorVerified: !!t.authorVerified, id: t.id, isArticle: t.isArticle,
       linkCard: t.linkCard, mediaUrl: t.mediaUrl, mediaUrls: t.mediaUrls, quotedTweet: t.quotedTweet,
       scrapedAt: t.scrapedAt, text: t.text, timestamp: t.timestamp, url: t.url, videoPoster: t.videoPoster,
       ai: db.enrich[t.id] || null,

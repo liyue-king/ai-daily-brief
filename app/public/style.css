@@ -237,3 +237,16 @@ select { background: var(--panel); border: 1px solid var(--border); color: var(-
 /* ---- setup banner ---- */
 .setup-banner{display:flex;align-items:center;gap:12px;justify-content:space-between;background:linear-gradient(135deg,#2a2233,#1b2330);border:1px solid #4a3a6b;border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.5;color:#d7cff0;margin-bottom:14px}
 .setup-banner button{flex:none;padding:7px 14px;border-radius:9px;border:none;background:linear-gradient(135deg,#6d8bff,#7d6bff);color:#fff;font-size:13px;cursor:pointer}
+/* ---- 信源可信度 ---- */
+.cred-badge{display:inline-flex;align-items:center;font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--border-2);white-space:nowrap}
+.cred-official{color:#7ef0b6;border-color:#24503f;background:rgba(52,211,153,.14)}
+.cred-high{color:#9be7c4;border-color:#2a5040;background:rgba(52,211,153,.08)}
+.cred-mid{color:#ffd88a;border-color:#55431f;background:rgba(251,191,36,.08)}
+.cred-doubt{color:#fdba74;border-color:#5a3a1c;background:rgba(253,186,116,.10)}
+.cred-low{color:#fca5a5;border-color:#5a2626;background:rgba(248,113,113,.12)}
+.flag-rumor{margin-left:4px;font-size:10px;padding:2px 6px;border-radius:999px;color:#fca5a5;border:1px solid #5a2626;background:rgba(248,113,113,.10)}
+.flag-src{margin-left:4px;font-size:10px;padding:2px 6px;border-radius:999px;color:#8ee6c1;border:1px solid #24503f;background:rgba(52,211,153,.08)}
+.av-verify{position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:10px;display:grid;place-items:center;border:2px solid #0f1319;z-index:2}
+.cred-section{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cred-reasons{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--text-dim);line-height:1.6;width:100%}
+.cred-note{width:100%;margin-top:6px;font-size:11px;color:var(--text-faint)}
