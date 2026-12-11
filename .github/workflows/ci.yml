@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Syntax check (node --check)
+        run: |
+          set -e
+          files=$(ls extension/*.js extension/lib/*.js app/server.mjs app/lib/*.mjs scripts/*.mjs)
+          for f in $files; do
+            cp "$f" /tmp/check.mjs
+            node --check /tmp/check.mjs
+            echo "OK  $f"
+          done
+
+      - name: Validate manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8')); console.log('manifest OK')"

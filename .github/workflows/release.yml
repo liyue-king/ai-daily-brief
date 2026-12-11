@@ -1,0 +1,37 @@
+name: Release Extension
+
+# 打 tag（v*）时自动：打包 extension/ 为 zip → 创建 GitHub Release 并附带 zip
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build extension zip (forward-slash paths)
+        run: |
+          set -e
+          VER="${GITHUB_REF_NAME}"
+          cd extension
+          zip -r "../ai-daily-brief-extension-${VER}.zip" . -x "*.DS_Store" -x "__MACOSX/*"
+          cd ..
+          ls -lh *.zip
+          # 校验 zip 内含 manifest 与 icons（防止空包/结构错误）
+          unzip -l "ai-daily-brief-extension-${VER}.zip" | grep -E "manifest.json|icons/icon16.png"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ai-daily-brief-extension-*.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

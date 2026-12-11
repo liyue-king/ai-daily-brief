@@ -2,6 +2,11 @@
 
 > 自动抓取 X（Twitter）首页「为你推荐」信息流 → AI 总结 / 翻译 / 多标签分类 → 生成每日 AI 日报 → 完整可读看板。
 
+[![CI](https://github.com/liyue-king/ai-daily-brief/actions/workflows/ci.yml/badge.svg)](https://github.com/liyue-king/ai-daily-brief/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/liyue-king/ai-daily-brief)](https://github.com/liyue-king/ai-daily-brief/releases)
+
+📦 **下载即用（Chrome 扩展）**：取 [最新 Release](https://github.com/liyue-king/ai-daily-brief/releases/latest) 里的 `ai-daily-brief-extension-*.zip`，解压后在 `chrome://extensions` 用「加载已解压的扩展程序」选中即可。
+
 A self-hosted "daily AI news" pipeline: scrape the X home feed with your own logged-in session, summarize/translate/classify each post with an LLM, and present a clean dashboard with a daily AI briefing. Ships as a **Chrome extension (no backend)** and a **local Node dashboard**.
 
 ![preview](docs/preview.png)
