@@ -23,12 +23,11 @@ $("preset").onchange = (e) => applyPreset(e.target.value);
   const s = await getSettings();
   $("handle").value = s.handle || "";
   $("maxScrolls").value = s.maxScrolls;
-  $("llmBase").value = s.llmBase;
-  $("llmKey").value = s.llmKey;
-  $("model").value = s.model;
+  $("llmBase").value = s.llmBase || "";
+  $("llmKey").value = s.llmKey || "";
+  $("model").value = s.model || "";
   $("autoDaily").checked = !!s.autoDaily;
   $("autoHour").value = s.autoHour;
-  // 反推当前属于哪个预设
   const found = Object.keys(PRESETS).find((k) => PRESETS[k] && PRESETS[k].base === s.llmBase && PRESETS[k].model === s.model);
   $("preset").value = found || "custom";
 })();

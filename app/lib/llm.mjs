@@ -1,7 +1,7 @@
 // 调用 OpenAI 兼容网关（默认不预设服务商，需通过环境变量配置）
-const BASE = (process.env.LLM_BASE || process.env.LLM_BASE || "").replace(/\/+$/, "");
-const KEY = process.env.LLM_KEY || process.env.LLM_KEY || "";
-const MODEL = process.env.LLM_MODEL || process.env.LLM_MODEL || "deepseek-chat";
+const BASE = (process.env.LLM_BASE || "").replace(/\/+$/, "");
+const KEY = process.env.LLM_KEY || "";
+const MODEL = process.env.LLM_MODEL || "deepseek-chat";
 
 export async function chat(messages, opts = {}) {
   if (!BASE) throw new Error("未配置 AI 网关：请设置环境变量 LLM_BASE / LLM_KEY / LLM_MODEL（OpenAI 兼容）");

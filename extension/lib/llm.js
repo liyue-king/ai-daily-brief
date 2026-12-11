@@ -2,8 +2,8 @@
 export function llmConfig(settings) {
   const s = settings || {};
   return {
-    base: String(s.llmBase || s.llmBase || "").replace(/\/+$/, ""),
-    key: s.llmKey || s.llmKey || "",
+    base: String(s.llmBase || "").replace(/\/+$/, ""),
+    key: s.llmKey || "",
     model: s.model || "",
   };
 }
