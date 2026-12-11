@@ -37,9 +37,9 @@ $("save").onclick = async () => {
   await saveSettings({
     handle: $("handle").value.trim(),
     maxScrolls: Math.max(3, Math.min(80, Number($("maxScrolls").value) || 20)),
-    llmBase: $("llmBase").value.trim() || "https://api.deepseek.com/v1",
-    llmKey: $("llmKey").value.trim() || "llm",
-    model: $("model").value.trim() || "deepseek-chat",
+    llmBase: $("llmBase").value.trim(),
+    llmKey: $("llmKey").value.trim(),
+    model: $("model").value.trim(),
     autoDaily: $("autoDaily").checked,
     autoHour: Math.max(0, Math.min(23, Number($("autoHour").value) || 9)),
   });
@@ -49,12 +49,9 @@ $("save").onclick = async () => {
 };
 
 $("test").onclick = async () => {
+  const settings = { llmBase: $("llmBase").value.trim(), llmKey: $("llmKey").value.trim(), model: $("model").value.trim() };
+  if (!settings.llmBase) { $("msg").textContent = "请先选择提供商并填写 BaseURL"; return; }
   $("msg").textContent = "测试中…";
-  const settings = {
-    llmBase: $("llmBase").value.trim(),
-    llmKey: $("llmKey").value.trim(),
-    model: $("model").value.trim(),
-  };
   const ok = await llmPing(settings);
-  $("msg").textContent = ok ? "连接成功 ✓" : "连接失败（检查网关是否启动/地址）";
+  $("msg").textContent = ok ? "连接成功 ✓" : "连接失败（检查 BaseURL / Key / 网络）";
 };
