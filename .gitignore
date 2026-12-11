@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+*.zip
+*.crx
+*.pem
+
+# 本地用户数据 / 状态（请勿提交）
+data/db.json
+data/config.json
+data/incoming/
+data/daily.log
+*.log
+
+# 扩展预览副本 / 临时
+app/public/preview/
+_ego/
+
+# 系统
+.DS_Store
+Thumbs.db
+.env

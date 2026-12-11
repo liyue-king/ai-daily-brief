@@ -1,0 +1,10 @@
+{
+  "handle": "your_x_handle",
+  "profileId": "Profile 1",
+  "target": "home",
+  "mode": "full",
+  "maxScrolls": 20,
+  "minDelayMs": 2400,
+  "maxDelayMs": 4400,
+  "maxRuntimeMs": 480000
+}

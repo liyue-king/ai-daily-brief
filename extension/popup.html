@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="head">
+    <div class="logo">AI</div>
+    <div><div class="t">AI 大事记</div><div class="s">每日自动抓取 · 总结</div></div>
+  </div>
+  <div class="stats">
+    <div><div class="n" id="total">–</div><div class="l">收录</div></div>
+    <div><div class="n" id="enriched">–</div><div class="l">已总结</div></div>
+    <div><div class="n" id="days">–</div><div class="l">天数</div></div>
+  </div>
+  <div class="last" id="last">尚未抓取</div>
+  <button class="primary" id="fetch">抓取新推送</button>
+  <button id="open">打开看板</button>
+  <div class="row">
+    <button id="digest">生成日报</button>
+    <button id="options">设置</button>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body></html>

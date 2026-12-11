@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>AI 大事记 · 设置</title>
+<style>
+  body{background:#0f1319;color:#e6ebf2;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;max-width:640px;margin:40px auto;padding:0 20px}
+  h1{font-size:20px}
+  .card{background:#141920;border:1px solid #232b36;border-radius:14px;padding:20px;margin-bottom:16px}
+  label{display:block;font-size:13px;color:#97a3b4;margin:12px 0 5px}
+  input[type=text],input[type=password],input[type=number]{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #2c3542;background:#0f1319;color:#e6ebf2;font-size:13px}
+  select{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #2c3542;background:#0f1319;color:#e6ebf2;font-size:13px}
+  .row{display:flex;gap:12px}
+  .row>div{flex:1}
+  button{padding:10px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#6d8bff,#7d6bff);color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px}
+  button.ghost{background:#141920;border:1px solid #2c3542;color:#e6ebf2;font-weight:400}
+  #msg{font-size:13px;margin-left:12px}
+</style></head>
+<body>
+  <h1>AI 大事记 · 设置</h1>
+  <div class="card">
+    <label>X 账号 handle</label>
+    <input type="text" id="handle" placeholder="留空自动识别，或填 your_handle">
+    <div class="hint">留空则自动从当前登录的 x.com 读取。</div>
+
+    <label>每次抓取滚动屏幕数</label>
+    <input type="number" id="maxScrolls" min="3" max="80">
+    <div class="hint">越大抓得越深、越久。建议 15–25。</div>
+  </div>
+
+  <div class="card">
+    <label>提供商预设</label>
+    <select id="preset">
+      <option value="llm">本机 llm 网关（默认，免 Key）</option>
+      <option value="deepseek">DeepSeek 官方 API</option>
+      <option value="openai">OpenAI 官方 API</option>
+      <option value="ollama">本地 Ollama</option>
+      <option value="custom">自定义 / 其它 OpenAI 兼容</option>
+    </select>
+    <div class="hint">选一个预设会自动填好下方地址与模型；再填你自己的 Key 即可。</div>
+    <label>AI 网关 BaseURL（OpenAI 兼容）</label>
+    <input type="text" id="llmBase" placeholder="https://api.deepseek.com/v1">
+    <label>API Key</label>
+    <input type="password" id="llmKey" placeholder="llm">
+    <label>模型 ID</label>
+    <input type="text" id="model" placeholder="deepseek-chat">
+    <div class="hint">默认用本机 llm 网关。也可换成你自己的 OpenAI 兼容服务与 Key。</div>
+    <button class="ghost" id="test">测试连接</button><span id="msg"></span>
+  </div>
+
+  <div class="card">
+    <label><input type="checkbox" id="autoDaily"> 每天自动抓取 + 总结</label>
+    <label>自动时间（点，24 小时制）</label>
+    <input type="number" id="autoHour" min="0" max="23">
+    <div class="hint">Chrome 开着才会触发；当天没开则下次打开补跑。另有 Windows 计划任务兜底。</div>
+  </div>
+
+  <button id="save">保存设置</button>
+  <script type="module" src="options.js"></script>
+</body></html>

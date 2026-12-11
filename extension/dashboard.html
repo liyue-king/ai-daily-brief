@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 大事记 · 每日自动总结</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div class="brand-text"><div class="brand-title">AI 大事记</div><div class="brand-sub">每日自动抓取 · 总结 · 分类</div></div>
+      </div>
+      <div class="stats-block">
+        <div class="stat"><div class="stat-num" id="statTotal">–</div><div class="stat-label">总收录</div></div>
+        <div class="stat"><div class="stat-num" id="statEnriched">–</div><div class="stat-label">已总结</div></div>
+        <div class="stat"><div class="stat-num" id="statDays">–</div><div class="stat-label">覆盖天数</div></div>
+      </div>
+      <nav class="nav">
+        <div class="nav-group">
+          <div class="nav-title">视图</div>
+          <button class="nav-item active" data-view="overview"><span class="ni">📰</span>今日概览</button>
+          <button class="nav-item" data-view="all"><span class="ni">🗂️</span>全部推文</button>
+          <button class="nav-item" data-view="ai"><span class="ni">✨</span>AI 精选</button>
+          <button class="nav-item" data-view="media"><span class="ni">🖼️</span>含媒体</button>
+          <button class="nav-item" data-view="article"><span class="ni">📄</span>长文 / 文章</button>
+        </div>
+        <div class="nav-group"><div class="nav-title">分类</div><div id="catList" class="chips"></div></div>
+        <div class="nav-group"><div class="nav-title">日期</div><div id="dayList" class="day-list"></div></div>
+        <div class="nav-group">
+          <div class="nav-title">数据</div>
+          <div class="data-actions">
+            <button class="btn btn-ghost" id="btnSync">同步本地历史</button>
+            <button class="btn btn-ghost" id="btnExport">导出合并 JSON</button>
+            <button class="btn btn-ghost" id="btnOptions">设置</button>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-foot"><div class="status-line" id="statusLine">就绪</div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><h1 id="viewTitle">今日概览</h1><div class="view-sub" id="viewSub">—</div></div>
+        <div class="topbar-right">
+          <div class="search">
+            <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+            <input id="search" type="search" placeholder="搜索正文 / 作者 / 关键词…" />
+          </div>
+          <select id="sort"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select>
+          <button class="btn btn-primary" id="btnFetch">抓取新推送</button>
+          <button class="btn" id="btnDigest">生成日报</button>
+          <button class="btn" id="btnEnrich">AI 总结</button>
+        </div>
+      </header>
+      <section id="digestWrap" class="digest-wrap"></section>
+      <section id="feed" class="feed"></section>
+      <div id="pager" class="pager"></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalBody" class="modal-body"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
