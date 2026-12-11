@@ -1,9 +1,10 @@
-// 调用本机 llm OpenAI 兼容网关
-const BASE = process.env.LLM_BASE || "https://api.deepseek.com/v1";
-const KEY = process.env.LLM_KEY || "llm";
-const MODEL = process.env.LLM_MODEL || "deepseek-chat";
+// 调用 OpenAI 兼容网关（默认不预设服务商，需通过环境变量配置）
+const BASE = (process.env.LLM_BASE || process.env.LLM_BASE || "").replace(/\/+$/, "");
+const KEY = process.env.LLM_KEY || process.env.LLM_KEY || "";
+const MODEL = process.env.LLM_MODEL || process.env.LLM_MODEL || "deepseek-chat";
 
 export async function chat(messages, opts = {}) {
+  if (!BASE) throw new Error("未配置 AI 网关：请设置环境变量 LLM_BASE / LLM_KEY / LLM_MODEL（OpenAI 兼容）");
   const { max_tokens = 1500, temperature = 0.3, json = false, timeoutMs = 120000 } = opts;
   const body = { model: MODEL, messages, max_tokens, temperature, stream: false };
   if (json) body.response_format = { type: "json_object" };
@@ -56,6 +57,7 @@ export async function chatJson(messages, opts = {}) {
 
 export async function ping() {
   try {
+    if (!BASE) return false;
     const res = await fetch(BASE + "/models", { headers: { Authorization: "Bearer " + KEY } });
     return res.ok;
   } catch { return false; }

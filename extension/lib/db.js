@@ -3,9 +3,9 @@ const IS_EXT = typeof chrome !== "undefined" && chrome.storage && chrome.storage
 const API_BASE = location.port === "8787" ? "" : "http://127.0.0.1:8787";
 
 export const DEFAULT_SETTINGS = {
-  llmBase: "https://api.deepseek.com/v1",
-  llmKey: "llm",
-  model: "deepseek-chat",
+  llmBase: "",
+  llmKey: "",
+  model: "",
   maxScrolls: 20,
   handle: "",
   autoDaily: true,

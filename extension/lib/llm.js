@@ -1,15 +1,16 @@
-// 调用本机 llm OpenAI 兼容网关（浏览器/扩展页可用）
+// 调用 OpenAI 兼容网关（浏览器/扩展页可用）。默认不预设任何服务商，需在设置里配置。
 export function llmConfig(settings) {
   const s = settings || {};
   return {
-    base: (s.llmBase || "https://api.deepseek.com/v1").replace(/\/+$/, ""),
-    key: s.llmKey || "llm",
-    model: s.model || "deepseek-chat",
+    base: String(s.llmBase || s.llmBase || "").replace(/\/+$/, ""),
+    key: s.llmKey || s.llmKey || "",
+    model: s.model || "",
   };
 }
 
 export async function chat(messages, opts = {}, settings = null) {
   const { base, key, model } = llmConfig(settings);
+  if (!base || !model) throw new Error("未配置 AI 网关：请在设置里选择提供商并填写 BaseURL / 模型 / Key");
   const { max_tokens = 1500, temperature = 0.3, json = false, timeoutMs = 120000 } = opts;
   const body = { model, messages, max_tokens, temperature, stream: false };
   if (json) body.response_format = { type: "json_object" };
@@ -57,6 +58,7 @@ export async function chatJson(messages, opts = {}, settings = null) {
 export async function llmPing(settings) {
   try {
     const { base, key } = llmConfig(settings);
+    if (!base) return false;
     const res = await fetch(base + "/models", { headers: { Authorization: "Bearer " + key } });
     return res.ok;
   } catch { return false; }

@@ -28,20 +28,20 @@
   <div class="card">
     <label>提供商预设</label>
     <select id="preset">
-      <option value="llm">本机 llm 网关（默认，免 Key）</option>
+      <option value="custom">自定义 / 其它 OpenAI 兼容</option>
       <option value="deepseek">DeepSeek 官方 API</option>
       <option value="openai">OpenAI 官方 API</option>
-      <option value="ollama">本地 Ollama</option>
-      <option value="custom">自定义 / 其它 OpenAI 兼容</option>
+      <option value="ollama">本地 Ollama（本地运行）</option>
+      <option value="llm">本机 llm 网关（可选）</option>
     </select>
-    <div class="hint">选一个预设会自动填好下方地址与模型；再填你自己的 Key 即可。</div>
+    <div class="hint">先选提供商自动填好地址与模型，再填你自己的 API Key。不配置也能只用「抓取 + 看板」，只是不会自动总结。</div>
     <label>AI 网关 BaseURL（OpenAI 兼容）</label>
     <input type="text" id="llmBase" placeholder="https://api.deepseek.com/v1">
     <label>API Key</label>
-    <input type="password" id="llmKey" placeholder="llm">
+    <input type="password" id="llmKey" placeholder="sk-...">
     <label>模型 ID</label>
     <input type="text" id="model" placeholder="deepseek-chat">
-    <div class="hint">默认用本机 llm 网关。也可换成你自己的 OpenAI 兼容服务与 Key。</div>
+    <div class="hint">任何 OpenAI 兼容服务都可以：DeepSeek / OpenAI / Ollama / 自建网关。</div>
     <button class="ghost" id="test">测试连接</button><span id="msg"></span>
   </div>
 

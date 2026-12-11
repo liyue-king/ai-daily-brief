@@ -320,7 +320,7 @@ function bindEvents() {
     if (!llm) {
       const b = document.createElement("div");
       b.className = "setup-banner";
-      b.innerHTML = `<span>⚡ <b>AI 网关未连接</b>：总结/日报需要模型服务。到「设置」填写 BaseURL 与 Key，或先启动本机 llm 网关。</span><button id="goOpts">去设置</button>`;
+      b.innerHTML = `<span>⚡ <b>AI 网关未连接</b>：总结/日报需要模型服务。到「设置」选择提供商（DeepSeek / OpenAI / Ollama / 自定义）并填写 BaseURL 与 Key。</span><button id="goOpts">去设置</button>`;
       $("#digestWrap").prepend(b);
       const go = document.getElementById("goOpts");
       if (go) go.onclick = () => { if (IS_EXT) chrome.runtime.openOptionsPage(); else toast("扩展中打开设置"); };
